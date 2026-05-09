@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Emotion Detection AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Emotion Detection AI</h1>
+
+            <p class="subtitle">
+                Detect human emotions using AWS Rekognition
+            </p>
+
+            <form action="/detect" method="POST" enctype="multipart/form-data">
+
+                <label for="image-upload" class="upload-area">
+
+                    <div class="upload-content">
+
+                        <div class="upload-icon">
+                            ☁️
+                        </div>
+
+                        <p>
+                            Drag & Drop Image Here
+                        </p>
+
+                        <span>
+                            or click to browse
+                        </span>
+
+                    </div>
+
+                    <img id="preview-image" src="" alt="Preview">
+
+                    <input
+                        type="file"
+                        id="image-upload"
+                        name="image"
+                        accept="image/*"
+                        required
+                    >
+
+                </label>
+
+                <button type="submit">
+                    Detect Emotion
+                </button>
+
+            <div class="webcam-section">
+
+    <div class="video-container">
+
+    <video id="webcam" autoplay playsinline></video>
+
+    <canvas id="overlay"></canvas>
+
+</div>
+
+    <canvas id="canvas"></canvas>
+
+    <button id="capture-btn">
+    Start Live Detection
+</button>
+
+</div>
+
+<div id="live-result"></div>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detection Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Detection Result</h1>
+
+            <img
+                src="{{ url_for('static', filename='results/' + image_file) }}"
+                class="result-image"
+            >
+
+            <div class="results-list">
+
+                {% for face in results %}
+
+                    <div class="result-item">
+
+                        <h2>{{ face.emotion }}</h2>
+
+                        <p>
+                            Confidence: {{ face.confidence }}%
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <a href="/" class="back-btn">
+                Detect Another Image
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
